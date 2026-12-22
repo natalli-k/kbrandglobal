@@ -37,7 +37,7 @@ npm run dev                  # http://localhost:3000
 | `ADMIN_EMAILS` | 관리자 구글 메일, 쉼표로 구분. 빼면 로그인 중이던 사람도 바로 막힙니다 |
 | `SESSION_SECRET` | 선택. 비워 두면 Blob 토큰에서 자동으로 만듭니다. 직접 정하려면 32자 이상(`openssl rand -hex 32`). 바꾸면 모두 로그아웃됩니다 |
 
-사진과 글을 저장할 Vercel Blob(공개) 저장소를 프로젝트에 연결합니다. 환경 변수를 바꾸면 다시 배포해야 적용됩니다.
+사진과 글은 연결된 Vercel Blob(공개) 저장소 `kbrandglobal-blob`에 저장됩니다. 위 값은 Production에 이미 들어 있고, 바꾸려면 Vercel 팀 소유자(대표님)가 고칩니다. 환경 변수를 바꾸면 다시 배포해야 적용됩니다.
 
 ## 구글 로그인
 
