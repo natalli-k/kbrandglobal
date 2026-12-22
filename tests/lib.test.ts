@@ -48,3 +48,16 @@ test("내용 검사", () => {
   assert.ok(contentSchema.safeParse(defaultContent).success);
   assert.ok(!contentSchema.safeParse({ ...defaultContent, instagram: "javascript:alert(1)" }).success);
 });
+
+test("SESSION_SECRET이 없으면 Blob 토큰으로 서명한다", async () => {
+  const saved = process.env.SESSION_SECRET;
+  delete process.env.SESSION_SECRET;
+  await assert.rejects(async () => signSession("one@example.com"));
+  process.env.BLOB_READ_WRITE_TOKEN = "blob-a";
+  const token = await signSession("one@example.com");
+  assert.equal(await verifySession(token), "one@example.com");
+  process.env.BLOB_READ_WRITE_TOKEN = "blob-b";
+  assert.equal(await verifySession(token), null);
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  process.env.SESSION_SECRET = saved;
+});

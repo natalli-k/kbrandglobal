@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { jwtVerify, SignJWT } from "jose";
 
 export const COOKIE = "kbg_admin";
@@ -10,9 +11,15 @@ export function adminEmails(raw = process.env.ADMIN_EMAILS): string[] {
 export const isAdmin = (email: string) => adminEmails().includes(email.toLowerCase());
 
 function key(): Uint8Array {
-  const secret = process.env.SESSION_SECRET ?? "";
-  if (secret.length < 32) throw new Error("SESSION_SECRET이 없거나 32자보다 짧습니다.");
-  return new TextEncoder().encode(secret);
+  const secret = process.env.SESSION_SECRET;
+  if (secret) {
+    if (secret.length < 32) throw new Error("SESSION_SECRET이 32자보다 짧습니다.");
+    return new TextEncoder().encode(secret);
+  }
+  // 따로 정하지 않으면 Vercel이 넣어 주는 Blob 비밀 토큰에서 서명용 키를 만듭니다.
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!blobToken) throw new Error("SESSION_SECRET 또는 BLOB_READ_WRITE_TOKEN이 필요합니다.");
+  return createHmac("sha256", blobToken).update("kbrandglobal-admin-session").digest();
 }
 
 export function signSession(email: string): Promise<string> {

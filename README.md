@@ -35,7 +35,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `GOOGLE_CLIENT_ID` | 구글 로그인용 클라이언트 ID |
 | `ADMIN_EMAILS` | 관리자 구글 메일, 쉼표로 구분. 빼면 로그인 중이던 사람도 바로 막힙니다 |
-| `SESSION_SECRET` | 32자 이상 무작위 문자열(`openssl rand -hex 32`). 바꾸면 모두 로그아웃됩니다 |
+| `SESSION_SECRET` | 선택. 비워 두면 Blob 토큰에서 자동으로 만듭니다. 직접 정하려면 32자 이상(`openssl rand -hex 32`). 바꾸면 모두 로그아웃됩니다 |
 
 사진과 글을 저장할 Vercel Blob(공개) 저장소를 프로젝트에 연결합니다. 환경 변수를 바꾸면 다시 배포해야 적용됩니다.
 
